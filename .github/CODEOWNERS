@@ -1,0 +1,14 @@
+# CODEOWNERS — every merge to main requires approval from at least one owner.
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything in this repo.
+*                            @example-org/iac-team
+
+# Infrastructure changes require an additional infrastructure security review.
+infrastructure/              @example-org/iac-team @example-org/infra-security
+
+# Workflow changes require CI/CD team review.
+.github/workflows/           @example-org/iac-team @example-org/cicd-team
+
+# Policy changes require security team review.
+policies/                    @example-org/infra-security
