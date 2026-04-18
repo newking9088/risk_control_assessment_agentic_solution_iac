@@ -14,7 +14,6 @@
 # Private endpoint also requires: enabled_modules.postgres_subnet (subnet key string)
 #
 # Placeholders in this file:
-#   registry.example.com           — Terraform Enterprise registry hostname
 #   platform                — Terraform Enterprise organization
 
 # User-Assigned Managed Identity — PostgreSQL

@@ -5,7 +5,6 @@
 # strings and keys here via the key-vault-secret module.
 #
 # Placeholders in this file:
-#   registry.example.com       — Terraform Enterprise registry hostname
 #   platform            — Terraform Enterprise organization
 
 # Application Key Vault

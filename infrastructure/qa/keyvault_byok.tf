@@ -9,7 +9,6 @@
 # their own for_each conditions; this vault must exist before they do.
 #
 # Placeholders in this file:
-#   registry.example.com       — Terraform Enterprise registry hostname
 #   platform            — Terraform Enterprise organization
 
 # BYOK Key Vault
