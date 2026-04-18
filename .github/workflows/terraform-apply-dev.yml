@@ -1,4 +1,4 @@
-name: "Terraform Apply — Dev"
+name: "Terraform Apply â€” Dev"
 
 on:
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
   terraform_apply:
     name: "Terraform Apply"
     needs: get_env_configs
-    uses: ${{ vars.GH_ORG }}/${{ vars.REUSABLE_WORKFLOWS_REPO }}/.github/workflows/terraform-ngc-apply.yml@main
+    uses: ${{ vars.GH_ORG }}/${{ vars.REUSABLE_WORKFLOWS_REPO }}/.github/workflows/terraform-platform-apply.yml@main
     with:
       git-folder:        ${{ needs.get_env_configs.outputs.git_folder }}
       env-id:            ${{ needs.get_env_configs.outputs.env_id }}

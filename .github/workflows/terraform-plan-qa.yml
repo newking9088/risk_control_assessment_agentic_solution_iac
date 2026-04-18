@@ -1,4 +1,4 @@
-name: "Terraform Plan — QA"
+name: "Terraform Plan â€” QA"
 
 on:
   pull_request:
@@ -63,7 +63,7 @@ jobs:
   terraform_plan:
     name: "Terraform Plan"
     needs: get_env_configs
-    uses: ${{ vars.GH_ORG }}/${{ vars.REUSABLE_WORKFLOWS_REPO }}/.github/workflows/terraform-ngc-plan.yml@main
+    uses: ${{ vars.GH_ORG }}/${{ vars.REUSABLE_WORKFLOWS_REPO }}/.github/workflows/terraform-platform-plan.yml@main
     with:
       git-folder:        ${{ needs.get_env_configs.outputs.git_folder }}
       env-id:            ${{ needs.get_env_configs.outputs.env_id }}
