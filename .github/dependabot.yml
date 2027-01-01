@@ -1,50 +1,31 @@
 version: 2
+
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - dependencies
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
 
   - package-ecosystem: terraform
-    directory: /infrastructure/dev
+    directories:
+      - /infrastructure/modules/platform
+      - /infrastructure/dev
+      - /infrastructure/qa
+      - /infrastructure/stage
+      - /infrastructure/prod
     schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - dependencies
-      - terraform
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      providers:
+        patterns: ["*"]
 
-  - package-ecosystem: terraform
-    directory: /infrastructure/qa
+  - package-ecosystem: docker
+    directory: /.github/scanners
     schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - dependencies
-      - terraform
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: terraform
-    directory: /infrastructure/stage
-    schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - dependencies
-      - terraform
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: terraform
-    directory: /infrastructure/prod
-    schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - dependencies
-      - terraform
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      scanners:
+        patterns: ["*"]

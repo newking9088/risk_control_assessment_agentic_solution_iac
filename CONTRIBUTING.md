@@ -1,87 +1,51 @@
 # Contributing
 
-Thanks for helping improve this IaC. Read this once before your first PR.
+Use only placeholder values, in code, issues, tests, and screenshots: no real IDs, addresses, or names. Never add employer material. Report security problems privately, as described in the [security policy](SECURITY.md).
 
-## Scope
+## Before you start
 
-This repo owns infrastructure for Azure resources only. Before you open a PR,
-confirm the change belongs here:
+- Ask questions in [Discussions](../../discussions).
+- A small fix, such as a typo or an obvious bug, can go straight to a pull request.
+- For a substantial change or a new provider, open an issue and agree on the approach first.
+- If someone else opened the issue, comment on it before you start, so that two people do not do the same work.
 
-| Change type | Correct repo |
-|-------------|-------------|
-| App / API / UI / multi-service code | `risk_control_assessment_agentic_solution` |
-| Helm charts / Argo CD / image-tag updates | `risk_control_assessment_agentic_solution_gitops` |
-| Terraform modules, per-env plan / apply / vCluster workflows | **this repo** |
+## How work moves
 
-If a PR touches Helm, Dockerfiles, or app source, close it and open in the correct repo.
+1. Open an [issue](../../issues) with the bug or feature template. Say how you will know it works.
+2. A maintainer labels it and adds it to the project board.
+3. Create a short-lived branch from the current `main`, named with the issue number and a short name, such as `12-add-failover`.
+4. Open a draft [pull request](../../pulls) and fill in the template.
+5. When [CI](../../actions) passes and you have reviewed your own diff, mark it ready for review.
+6. A maintainer reviews it and merges it, and the branch is deleted.
 
-## Prerequisites
+## Link a pull request to its issue
 
-- Terraform >= 1.6
-- Access to the Terraform Enterprise org that hosts the `platform/` module registry
-  (every `source = "__TFE_HOSTNAME__/__TFE_ORG__/..."` pulls from there)
-- An Azure subscription with the subnets referenced in `config.auto.tfvars`
-  already provisioned by your platform team
+- Use `Closes`, `Fixes`, or `Resolves` in the description, followed by the issue number: `Closes #2`.
+- Repeat the keyword for each issue: `Closes #2, closes #3`.
+- For partial work, write `Refs #2`, which links without closing.
 
-Run `make bootstrap` to install and verify all local tools.
+## Set up
 
-## Branching
-
-- `main` is protected. Every change goes through a PR.
-- Branch naming: `feat/short-desc`, `fix/short-desc`, `infra/short-desc`
-- Commit messages must follow Conventional Commit format:
-  `feat:`, `fix:`, `docs:`, `refactor:`, `ci:`, `build:`, `revert:`
-
-## Local Checks Before Opening a PR
+You need Docker, Python 3, and Bash. To run the same checks as CI:
 
 ```bash
-make validate ENV=dev
-make lint
-make security
+scripts/check.sh
 ```
 
-Or manually for all envs:
+## What a good change includes
 
-```bash
-for e in dev qa stage prod; do
-  (cd infrastructure/$e && terraform init -backend=false && terraform validate)
-done
-tflint --recursive infrastructure
-trivy config --exit-code 1 --severity CRITICAL,HIGH infrastructure
-```
+- One self-contained change, small enough to review in one sitting.
+- A test in `infrastructure/modules/platform/tests/` that fails without the change.
+- The same change in all four environments, if it touches more than settings.
+- A line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md), if someone using the code would notice.
+- Updated docs.
+- A short commit message that starts with a verb, such as `Add a private endpoint for search`.
 
-## What CI Enforces
+## Labels
 
-Every PR must pass all jobs in `.github/workflows/terraform-ci.yml`:
-
-1. `terraform fmt --check` — all envs
-2. `terraform validate` — all envs (no backend)
-3. `tflint --recursive` — all infrastructure
-4. `trivy config` — CRITICAL / HIGH / MEDIUM severity
-
-A PR cannot merge until all checks pass **and** CODEOWNERS has approved.
-
-## Adding a New Module
-
-See the **Adding New Modules** section in `README.md`. In brief:
-
-1. Add a flag to `enabled_modules` in `variables.tf` as `optional(bool, false)`.
-2. Set it to `false` in `config.auto.tfvars` for all four environments.
-3. Create `new_module.tf` in `infrastructure/dev/` using the `for_each` ternary pattern.
-4. Add an `output "outputs_new_module"` block following the established pattern.
-5. Copy the `.tf` file identically to `qa/`, `stage/`, `prod/`.
-6. Set the flag to `true` only in the target env's `config.auto.tfvars`.
-
-## Secrets
-
-Never commit secrets, `backend.tf`, `backend.hcl`, `.tfstate`, or `.tfvars`
-with real values — they are already in `.gitignore`.
-
-Passwords, connection strings, and workspace URLs are written to the application
-Key Vault by the `key-vault-secret` modules at apply time.
-
-## Review
-
-All changes that touch `network_acls`, `access_policies`, or firewall rules
-get an extra look from the infrastructure security team — flag these explicitly
-in the PR description.
+| Label | Used for |
+|---|---|
+| `bug` | Something does not work as documented |
+| `enhancement` | A new feature or an improvement |
+| `security` | Safety, privacy, or access control |
+| `documentation` | Docs only |
