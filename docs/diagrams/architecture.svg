@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 690" width="880" height="690" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">What one environment holds</title><desc id="d">The application reaches the Key Vault and the data services through private endpoints in a virtual network. PostgreSQL runs inside the network. Firewalls refuse everyone else.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect x=".5" y=".5" width="879" height="689" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="40" y="40" width="200" height="110" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="140.0" y="71.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Application</text>
+<text x="140.0" y="91.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">runs in its own</text>
+<text x="140.0" y="111.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">cluster, as one</text>
+<text x="140.0" y="131.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">identity</text>
+<rect x="290" y="24" width="560" height="430" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="310" y="52" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Virtual network</text>
+<rect x="310" y="74" width="240" height="86" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="430.0" y="103.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Private endpoints</text>
+<text x="430.0" y="123.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">one for each service</text>
+<text x="430.0" y="143.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">that is turned on</text>
+<rect x="590" y="74" width="240" height="86" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="710.0" y="103.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">PostgreSQL 16</text>
+<text x="710.0" y="123.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">with pgvector, in a</text>
+<text x="710.0" y="143.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">subnet of its own</text>
+<polyline points="240,95 308,95" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="310" y="200" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">Reached only through the endpoints</text>
+<rect x="310" y="216" width="240" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="430.0" y="242.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Key Vault</text>
+<text x="430.0" y="262.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">always created</text>
+<rect x="590" y="216" width="240" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="710.0" y="242.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Storage</text>
+<text x="710.0" y="262.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">uploaded documents</text>
+<rect x="310" y="292" width="240" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="430.0" y="318.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Managed Redis</text>
+<text x="430.0" y="338.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">cache</text>
+<rect x="590" y="292" width="240" height="62" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
+<text x="710.0" y="318.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Document Intelligence</text>
+<text x="710.0" y="338.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">reads uploaded files</text>
+<rect x="310" y="368" width="240" height="62" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="430.0" y="394.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Service Bus</text>
+<text x="430.0" y="414.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">a queue of jobs</text>
+<rect x="590" y="368" width="240" height="62" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="710.0" y="394.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">AI Search</text>
+<text x="710.0" y="414.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">search index</text>
+<polyline points="140,150 140,216" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="218" width="200" height="128" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="140.0" y="249.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">What it may do</text>
+<text x="140.0" y="269.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">read secrets,</text>
+<text x="140.0" y="289.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">use the data in</text>
+<text x="140.0" y="309.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">each service,</text>
+<text x="140.0" y="329.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">manage nothing</text>
+<text x="40" y="494" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Also optional</text>
+<rect x="40" y="510" width="250" height="86" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="165.0" y="539.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Own encryption key</text>
+<text x="165.0" y="559.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">a second vault, with</text>
+<text x="165.0" y="579.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">a key that rotates</text>
+<rect x="315" y="510" width="250" height="86" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="440.0" y="539.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Logs</text>
+<text x="440.0" y="559.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">Log Analytics, fed by</text>
+<text x="440.0" y="579.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">most services above</text>
+<rect x="590" y="510" width="250" height="86" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="715.0" y="539.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Analytics</text>
+<text x="715.0" y="559.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">Databricks, Data</text>
+<text x="715.0" y="579.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">Factory, and Synapse</text>
+<rect x="40" y="624" width="16" height="14" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="64" y="636" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">application</text>
+<rect x="163" y="624" width="16" height="14" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="187" y="636" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">stored data</text>
+<rect x="286" y="624" width="16" height="14" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
+<text x="310" y="636" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">AI service</text>
+<rect x="402" y="624" width="16" height="14" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="426" y="636" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">other service or rule</text>
+<text x="40" y="668" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">A new environment starts with the network and the Key Vault. Everything else is off.</text>
+</svg>

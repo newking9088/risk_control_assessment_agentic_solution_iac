@@ -4,9 +4,13 @@ Changes you would notice as someone who uses this code. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
 ### Added
 
-- Tests that run against a stand-in for Azure, and one script that runs every check without an account.
+- Tests that run against a stand-in for Azure, and `uv run scripts/check.py`, which runs every check on Windows, macOS, and Linux without an account.
+- Roles for the application on Redis, Service Bus, search, and Document Intelligence, which do not accept keys.
+- Architecture, decision records, and the release process.
 - A check that the examples hold only placeholder addresses and IDs.
 - Private endpoints for every service that supports them, and Entra ID roles on the Key Vaults.
 

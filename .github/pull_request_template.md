@@ -9,7 +9,7 @@ Closes #
 
 ## Checklist
 
-- [ ] `scripts/check.sh` passes
+- [ ] `uv run scripts/check.py` passes
 - [ ] `CHANGELOG.md` is updated, if a user would notice the change
 - [ ] Docs are updated
 - [ ] Only placeholder IDs, addresses, and names are included

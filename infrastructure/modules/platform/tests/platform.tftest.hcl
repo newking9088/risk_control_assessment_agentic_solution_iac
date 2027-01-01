@@ -66,7 +66,22 @@ run "every_feature_can_be_on" {
 
   assert {
     condition     = azurerm_role_assignment.workload[0].role_definition_name == "Key Vault Secrets User"
-    error_message = "The application may only read secrets."
+    error_message = "The application may only read secrets in the Key Vault."
+  }
+
+  assert {
+    condition = toset([for r in azurerm_role_assignment.workload_services : r.role_definition_name]) == toset([
+      "Azure Service Bus Data Receiver",
+      "Azure Service Bus Data Sender",
+      "Cognitive Services User",
+      "Search Index Data Contributor",
+    ])
+    error_message = "The application needs exactly these roles, and none that can manage a service."
+  }
+
+  assert {
+    condition     = azurerm_managed_redis_access_policy_assignment.workload[0].object_id == var.workload_object_id
+    error_message = "The application must be able to sign in to Redis."
   }
 
   assert {
@@ -77,6 +92,24 @@ run "every_feature_can_be_on" {
   assert {
     condition     = contains(output.secret_names, "ADMIN-DATABASE-URL") && contains(output.secret_names, "STORAGE-PRIMARY-CONNECTION-STRING")
     error_message = "The application's deployment reads these secret names."
+  }
+}
+
+run "no_application_identity_means_no_roles" {
+  command = plan
+
+  variables {
+    features = {
+      redis                 = true
+      document_intelligence = true
+      service_bus           = true
+      search                = true
+    }
+  }
+
+  assert {
+    condition     = length(azurerm_role_assignment.workload_services) == 0 && length(azurerm_managed_redis_access_policy_assignment.workload) == 0
+    error_message = "Without an application identity, nobody else may be given access."
   }
 }
 

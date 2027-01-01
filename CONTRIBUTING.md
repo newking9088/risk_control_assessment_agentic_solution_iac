@@ -16,7 +16,8 @@ Use only placeholder values, in code, issues, tests, and screenshots: no real ID
 3. Create a short-lived branch from the current `main`, named with the issue number and a short name, such as `12-add-failover`.
 4. Open a draft [pull request](../../pulls) and fill in the template.
 5. When [CI](../../actions) passes and you have reviewed your own diff, mark it ready for review.
-6. A maintainer reviews it and merges it, and the branch is deleted.
+6. A maintainer reviews it and merges it, and the branch is deleted. See [How I run this repository](docs/how-i-work.md).
+7. Changes reach users in a [release](../../releases). See [Releasing](docs/releasing.md).
 
 ## Link a pull request to its issue
 
@@ -26,10 +27,10 @@ Use only placeholder values, in code, issues, tests, and screenshots: no real ID
 
 ## Set up
 
-You need Docker, Python 3, and Bash. To run the same checks as CI:
+You need [uv](https://docs.astral.sh/uv/) and Docker. To run the same checks as CI:
 
 ```bash
-scripts/check.sh
+uv run scripts/check.py
 ```
 
 ## What a good change includes
@@ -37,8 +38,8 @@ scripts/check.sh
 - One self-contained change, small enough to review in one sitting.
 - A test in `infrastructure/modules/platform/tests/` that fails without the change.
 - The same change in all four environments, if it touches more than settings.
+- Updated docs, and a [decision record](docs/decisions/README.md) if you change how the project is designed.
 - A line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md), if someone using the code would notice.
-- Updated docs.
 - A short commit message that starts with a verb, such as `Add a private endpoint for search`.
 
 ## Labels

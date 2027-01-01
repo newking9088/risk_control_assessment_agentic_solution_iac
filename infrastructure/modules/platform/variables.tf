@@ -52,7 +52,7 @@ variable "admin_object_ids" {
 
 variable "workload_object_id" {
   type        = string
-  description = "Entra ID object ID of the identity the application runs as. It can read secrets and nothing else."
+  description = "Entra ID object ID of the identity the application runs as. It can read secrets, and use the data in the services that are turned on."
   default     = null
 }
 
