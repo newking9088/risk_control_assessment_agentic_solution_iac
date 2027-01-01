@@ -62,11 +62,12 @@ docs/                    architecture, decisions, deployment, and workflow
 - [Deploying](docs/deploying.md): state, sign-in, and the order to turn services on
 - [How I run this repository](docs/how-i-work.md), [Releasing](docs/releasing.md), and the [project board](https://github.com/users/newking9088/projects/6)
 
-## Related repositories
+## Where things live
 
 | Repository | Holds |
 |---|---|
-| [risk_control_assessment_agentic_solution](https://github.com/newking9088/risk_control_assessment_agentic_solution) | The application |
-| [risk_control_assessment_agentic_solution_gitops](https://github.com/newking9088/risk_control_assessment_agentic_solution_gitops) | Its Kubernetes deployment |
+| [Application](https://github.com/newking9088/risk_control_assessment_agentic_solution) | The pages, the backend, the sign-in service, and the demo. Its releases publish the container images |
+| This repository | The Azure services that the application uses |
+| [GitOps](https://github.com/newking9088/risk_control_assessment_agentic_solution_gitops) | Helm charts and the Argo CD settings that deploy the application to a cluster |
 
 See [Contributing](CONTRIBUTING.md), the [security policy](SECURITY.md), and the [changelog](CHANGELOG.md). Licensed under [Apache 2.0](LICENSE).
